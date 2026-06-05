@@ -1,0 +1,30 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+|  0/p_rgh  -  p_rgh = p - rho*g*h                                              |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      p_rgh;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions      [1 -1 -2 0 0 0 0];
+
+internalField   uniform 0;
+
+boundaryField
+{
+    inletWater  { type fixedFluxPressure; gradient uniform 0; value uniform 0; }
+    inletAir    { type fixedFluxPressure; gradient uniform 0; value uniform 0; }
+    outletWater { type fixedValue; value uniform 0; }
+    outletAir   { type fixedValue; value uniform 0; }
+    atmosphere  { type totalPressure; p0 uniform 0; rho rho; psi none; gamma 1; value uniform 0; }
+    side1       { type fixedFluxPressure; value uniform 0; }
+    side2       { type fixedFluxPressure; value uniform 0; }
+    bottom      { type fixedFluxPressure; value uniform 0; }
+    DARPA_SUBOFF { type fixedFluxPressure; gradient uniform 0; value uniform 0; }
+}
+
+// ************************************************************************* //

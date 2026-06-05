@@ -1,0 +1,30 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+|  0/k  -  k = 1.5*(I*Uinf)^2, I=1% -> 6.56e-4                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      k;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions      [0 2 -2 0 0 0 0];
+
+internalField   uniform 6.56e-04;
+
+boundaryField
+{
+    inletWater  { type fixedValue; value uniform 6.56e-04; }
+    inletAir    { type fixedValue; value uniform 6.56e-04; }
+    outletWater { type inletOutlet; inletValue uniform 6.56e-04; value uniform 6.56e-04; }
+    outletAir   { type inletOutlet; inletValue uniform 6.56e-04; value uniform 6.56e-04; }
+    atmosphere  { type inletOutlet; inletValue uniform 6.56e-04; value uniform 6.56e-04; }
+    side1       { type zeroGradient; }
+    side2       { type zeroGradient; }
+    bottom      { type zeroGradient; }
+    DARPA_SUBOFF { type kqRWallFunction; value uniform 6.56e-04; }
+}
+
+// ************************************************************************* //

@@ -1,0 +1,30 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+|  0/omega  -  omega = 66 1/s                                                   |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      omega;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions      [0 0 -1 0 0 0 0];
+
+internalField   uniform 66;
+
+boundaryField
+{
+    inletWater  { type fixedValue; value uniform 66; }
+    inletAir    { type fixedValue; value uniform 66; }
+    outletWater { type inletOutlet; inletValue uniform 66; value uniform 66; }
+    outletAir   { type inletOutlet; inletValue uniform 66; value uniform 66; }
+    atmosphere  { type inletOutlet; inletValue uniform 66; value uniform 66; }
+    side1       { type zeroGradient; }
+    side2       { type zeroGradient; }
+    bottom      { type zeroGradient; }
+    DARPA_SUBOFF { type omegaWallFunction; value uniform 66; }
+}
+
+// ************************************************************************* //

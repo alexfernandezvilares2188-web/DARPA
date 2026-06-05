@@ -1,0 +1,30 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+|  0/U  -  Velocidad.  Uinf = 2.0917 m/s  (Fr=0.64)                            |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volVectorField;
+    object      U;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions      [0 1 -1 0 0 0 0];
+
+internalField   uniform (2.0917 0 0);
+
+boundaryField
+{
+    inletWater  { type fixedValue; value uniform (2.0917 0 0); }
+    inletAir    { type fixedValue; value uniform (2.0917 0 0); }
+    outletWater { type zeroGradient; }
+    outletAir   { type zeroGradient; }
+    atmosphere  { type pressureInletOutletVelocity; value uniform (0 0 0); }
+    side1       { type slip; }
+    side2       { type slip; }
+    bottom      { type slip; }
+    DARPA_SUBOFF { type noSlip; }
+}
+
+// ************************************************************************* //

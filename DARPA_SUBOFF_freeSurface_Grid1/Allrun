@@ -1,0 +1,15 @@
+#!/bin/sh
+cd "${0%/*}" || exit 1
+. "${WM_PROJECT_DIR:?}/bin/tools/RunFunctions"
+
+# Genera la malla si aun no existe
+[ -d constant/polyMesh ] || ./Allmesh
+
+restore0Dir                          # copia 0.orig -> 0
+runApplication setFields
+runApplication renumberMesh -overwrite
+runApplication decomposePar
+runParallel $(getApplication)        # interFoam en paralelo (10 nucleos)
+runApplication reconstructPar        # reconstruye para post-procesar en ParaView
+
+echo "==> Calculo terminado. Cd en postProcessing/forceCoeffs1/0/coefficient.dat"

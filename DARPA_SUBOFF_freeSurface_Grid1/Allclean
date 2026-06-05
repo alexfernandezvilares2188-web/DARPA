@@ -1,0 +1,11 @@
+#!/bin/sh
+cd "${0%/*}" || exit 1
+. "${WM_PROJECT_DIR:?}/bin/tools/CleanFunctions"
+
+cleanCase
+rm -rf constant/polyMesh 0 processor* postProcessing
+# OJO: NO se borra constant/triSurface/DARPA_SUBOFF.stl  (es el STL MAESTRO de alta calidad)
+rm -f  constant/triSurface/*.eMesh constant/triSurface/*.obj constant/triSurface/DARPA_SUBOFF.obj
+rm -rf constant/extendedFeatureEdgeMesh
+rm -f  log.* *.obj
+echo "==> Caso limpio (se conservan 0.orig, el STL oriented y el STL MAESTRO DARPA_SUBOFF.stl)."

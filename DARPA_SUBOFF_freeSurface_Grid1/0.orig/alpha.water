@@ -1,0 +1,62 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+|  0/alpha.water  -  Fraccion de volumen de agua (VOF). 1=agua, 0=aire.         |
+|  setFields fija alpha=1 por debajo de Z=0.                                    |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      alpha.water;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions      [0 0 0 0 0 0 0];
+
+internalField   uniform 0;
+
+boundaryField
+{
+    inletWater
+    {
+        type            fixedValue;
+        value           uniform 1;              // agua pura en la entrada
+    }
+    inletAir
+    {
+        type            fixedValue;
+        value           uniform 0;              // aire puro en la entrada
+    }
+    outletWater
+    {
+        type            zeroGradient;
+    }
+    outletAir
+    {
+        type            zeroGradient;
+    }
+    atmosphere
+    {
+        type            inletOutlet;
+        inletValue      uniform 0;                // si entra aire -> alpha=0
+        value           uniform 0;
+    }
+    side1
+    {
+        type            zeroGradient;
+    }
+    side2
+    {
+        type            zeroGradient;
+    }
+    bottom
+    {
+        type            zeroGradient;
+    }
+    DARPA_SUBOFF
+    {
+        type            zeroGradient;
+    }
+}
+
+// ************************************************************************* //

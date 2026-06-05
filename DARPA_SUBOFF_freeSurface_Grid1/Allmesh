@@ -1,0 +1,38 @@
+#!/bin/sh
+cd "${0%/*}" || exit 1
+. "${WM_PROJECT_DIR:?}/bin/tools/RunFunctions"
+
+# ===========================================================================
+#  CASO 1  ->  GRID 1 del paper (bare hull, lambda=2.8). Objetivo ~67 654 celdas.
+#  Densidad controlada por la base del blockMesh (system/caseParameters).
+#
+#  PROFUNDIDAD DE INMERSION  H (m) = D* * D    (eje del casco bajo Z=0)
+#     Caso 1:  D* = 1.3  ->  H = 0.1651
+#  (si cambias H, actualiza tambien CofR_z en system/controlDict a -H)
+# ===========================================================================
+HDEPTH=0.1651
+
+ORIENTED=constant/triSurface/DARPA_SUBOFF_oriented.stl
+PLACED=constant/triSurface/DARPA_SUBOFF.stl
+
+# El STL MAESTRO es $PLACED (alta calidad, ya orientado y a profundidad H).
+# Se usa directamente. Solo se regenera desde el oriented si NO existe (fallback).
+if [ -f "$PLACED" ]; then
+    echo "==> Usando STL maestro existente: $PLACED (orientado + a profundidad, NO se sobrescribe)"
+else
+    echo "==> $PLACED no existe -> generandolo desde $ORIENTED a H = $HDEPTH m (fallback)"
+    surfaceTransformPoints -translate "(0 0 -$HDEPTH)" "$ORIENTED" "$PLACED" \
+        > log.surfaceTransformPoints 2>&1
+fi
+
+runApplication blockMesh
+runApplication surfaceFeatureExtract
+runApplication snappyHexMesh -overwrite
+runApplication checkMesh -allGeometry -allTopology
+
+echo "==========================================================="
+echo "==> Mallado terminado."
+NCELLS=$(grep -m1 "cells:" log.checkMesh | awk '{print $2}')
+echo "==> Numero de celdas (checkMesh): ${NCELLS:-ver log.checkMesh}"
+echo "==> Objetivo Grid1 (paper): 67 654 celdas"
+echo "==========================================================="
